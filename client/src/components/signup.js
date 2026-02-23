@@ -47,7 +47,7 @@ const SignUp = (props) => {
                         alert("successful Registerd");
                         props.history.push("/Dashboard");
                      } else if (response.data.Status == "F") {
-                        alert("username or Email Id Already exist");
+                        alert(response.data.error || "username or Email Id Already exist");
                      }
                   }).catch(err => {
                      console.error("Signup error:", err);
