@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: splitwise-clone
+    env: node
+    plan: free
+    buildCommand: npm run install-all && NODE_OPTIONS=--openssl-legacy-provider npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: PORT
+        value: 10000
