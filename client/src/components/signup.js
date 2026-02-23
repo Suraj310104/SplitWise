@@ -51,7 +51,8 @@ const SignUp = (props) => {
                      }
                   }).catch(err => {
                      console.error("Signup error:", err);
-                     alert("An error occurred during signup. Please try again.");
+                     const errorMsg = err.response ? JSON.stringify(err.response.data) : err.message;
+                     alert("Signup error: " + errorMsg);
                   })
                }
             }} className="btn">Sign me up!</button>
