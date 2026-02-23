@@ -9,6 +9,15 @@ app.use(bodyParser.json());
 
 app.use(require('./utils/cors'));
 
+app.get("/ping", (req, res) => {
+    const mongoose = require('./Db/connection');
+    res.json({
+        status: "alive",
+        database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+        readyState: mongoose.connection.readyState
+    });
+});
+
 app.use("/", userRoute);
 
 // Serve static files from the React app in production

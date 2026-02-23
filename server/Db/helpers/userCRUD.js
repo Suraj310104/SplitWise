@@ -8,7 +8,7 @@ const userOperation = {
             response.json({ Status: "S", record: doc });
         } catch (err) {
             console.error("Error in AddUser:", err);
-            response.json({ Status: "F" });
+            response.json({ Status: "F", error: err.message });
         }
     },
 

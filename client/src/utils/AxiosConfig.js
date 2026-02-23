@@ -1,7 +1,7 @@
 import axios from 'axios';
 export const instance = axios.create({
     baseURL: process.env.NODE_ENV === 'production' ? '/' : 'http://localhost:1234/',
-    timeout: 4000
+    timeout: 30000
 });
 
 export default function setAuthorizationToken(token) {
